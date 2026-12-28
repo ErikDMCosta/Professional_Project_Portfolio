@@ -1,299 +1,514 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cool Responsive Portfolio Website Design</title>
-
-    <!-- swiper css -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
-
-    <!-- box icons -->
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-
-    <!-- custom css -->
-    <link rel="stylesheet" href="css/style.css">
-</head>
-
-<body>
-
-    <!-- header design -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Érik de Moraes Costa | IT Support and Systems Analyst</title>
+    <meta
+      name="description"
+      content="Bilingual IT support analyst and systems analyst in Londrina, Brazil. ITIL, Active Directory, Windows, Linux and web development."
+    />
+    <meta
+      property="og:title"
+      content="Érik de Moraes Costa | IT Support and Systems Analyst"
+    />
+    <meta
+      property="og:description"
+      content="Bilingual technical support backed by systems analysis and development."
+    />
+    <meta name="theme-color" content="#282a36" />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="vendor/swiper-bundle.min.css" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <meta name="twitter:card" content="summary" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23282a36'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23bd93f9'%3EÉ%3C/text%3E%3C/svg%3E"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Érik de Moraes Costa",
+        "jobTitle": "IT Support and Systems Analyst",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Londrina",
+          "addressRegion": "PR",
+          "addressCountry": "BR"
+        },
+        "knowsLanguage": ["pt-BR", "en", "es"],
+        "alumniOf": "Instituto Federal Farroupilha",
+        "sameAs": ["https://www.linkedin.com/in/erikdmcosta"]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
     <header class="header">
-        <a href="#" class="logo">Portfolio.</a>
-
-        <nav class="navbar">
-            <a href="#home" class="active">Home</a>
-            <a href="#about">About</a>
-            <a href="#services">Services</a>
-            <a href="#portfolio">Portfolio</a>
-            <a href="#contact">Contact</a>
-        </nav>
-
-        <div class="bx bx-moon" id="darkMode-icon"></div>
-
-        <div class="bx bx-menu" id="menu-icon"></div>
+      <a href="#home" class="logo">Érik Costa.</a>
+      <nav class="navbar" aria-label="Main">
+        <a href="#home" class="active">Home</a><a href="#about">About</a
+        ><a href="#experience">Experience</a><a href="#skills">Skills</a
+        ><a href="#contact">Contact</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Language">
+        <button
+          type="button"
+          data-lang="en"
+          lang="en-US"
+          title="English (US)"
+          aria-label="English (US)"
+          aria-pressed="true"
+        >
+          EN</button
+        ><button
+          type="button"
+          data-lang="es"
+          lang="es-AR"
+          title="Español (Argentina)"
+          aria-label="Español (Argentina)"
+          aria-pressed="false"
+        >
+          ES</button
+        ><button
+          type="button"
+          data-lang="pt"
+          lang="pt-BR"
+          title="Português (Brasil)"
+          aria-label="Português (Brasil)"
+          aria-pressed="false"
+        >
+          PT
+        </button>
+      </div>
+      <button
+        class="bx bx-sun"
+        id="darkMode-icon"
+        aria-label="Switch color theme"
+      ></button>
+      <button
+        class="bx bx-menu"
+        id="menu-icon"
+        aria-label="Menu"
+        aria-expanded="false"
+      ></button>
     </header>
-
-    <!-- home section design -->
-    <section class="home" id="home">
+    <main id="main">
+      <section class="home" id="home">
         <div class="home-content">
-            <h3>Hello, I am</h3>
-            <h1>Cristian Chiriac</h1>
-            <p>
-                I'm a web developer who loves to create beautiful and functional websites
-                for people who want to make a difference in the world.
-            </p>
-            <p>Currently I'm a student of The Jump Digital School, where I'm learning how to
-            create beautiful and functional websites using HTML, CSS, JavaScript, and WordPress.</p>
-
-            <div class="social-media">
-                <a href="#"><i class='bx bxl-facebook'></i></a>
-                <a href="#"><i class='bx bxl-twitter'></i></a>
-                <a href="#"><i class='bx bxl-instagram-alt'></i></a>
-                <a href="#"><i class='bx bxl-linkedin'></i></a>
-            </div>
-
-            <a href="#" class="btn">Download CV</a>
+          <p class="hello">Hello, I am</p>
+          <h1>Érik Costa</h1>
+          <p class="role">Bilingual IT Support and Systems Analyst</p>
+          <p>
+            I solve technical problems for users across Latin America, with a
+            background in systems analysis and software development.
+          </p>
+          <div class="social-media">
+            <a
+              href="https://www.linkedin.com/in/erikdmcosta"
+              target="_blank"
+              rel="noopener"
+              aria-label="LinkedIn"
+              ><i class="bx bxl-linkedin" aria-hidden="true"></i></a
+            ><a href="mailto:erikdmcosta@gmail.com" aria-label="Email"
+              ><i class="bx bx-envelope" aria-hidden="true"></i
+            ></a>
+          </div>
+          <a href="#contact" class="btn">Contact me</a>
         </div>
-
-        <div class="profession-container">
-            <div class="profession-box">
-                <div class="profession" style="--i:0;">
-                    <i class='bx bx-code-alt'></i>
-                    <h3>Web Developer</h3>
-                </div>
-                <div class="profession" style="--i:1;">
-                    <i class='bx bx-camera'></i>
-                    <h3>Photographer</h3>
-                </div>
-                <div class="profession" style="--i:2;">
-                    <i class='bx bx-palette'></i>
-                    <h3>Web Designer</h3>
-                </div>
-                <div class="profession" style="--i:3;">
-                    <i class='bx bx-video-recording'></i>
-                    <h3>Videographer</h3>
-                </div>
-
-                <div class="circle"></div>
+        <div class="profession-container" aria-hidden="true">
+          <div class="profession-box">
+            <div class="profession" style="--i: 0">
+              <i class="bx bx-support" aria-hidden="true"></i
+              ><span>IT Support</span>
             </div>
-
-            <div class="overlay"></div>
+            <div class="profession" style="--i: 1">
+              <i class="bx bx-sitemap" aria-hidden="true"></i
+              ><span>Analyst</span>
+            </div>
+            <div class="profession" style="--i: 2">
+              <i class="bx bx-code-alt" aria-hidden="true"></i
+              ><span>Developer</span>
+            </div>
+            <div class="profession" style="--i: 3">
+              <i class="bx bx-chip" aria-hidden="true"></i
+              ><span>IoT Maker</span>
+            </div>
+            <div class="circle"></div>
+          </div>
+          <div class="overlay"></div>
         </div>
-
         <div class="home-img">
-            <img src="images/home.png" alt="">
+          <img
+            src="images/terminal.svg"
+            width="400"
+            height="320"
+            alt="Terminal window showing a support ticket being diagnosed and resolved"
+          />
         </div>
-    </section>
-
-    <!-- about section design -->
-    <section class="about" id="about">
+      </section>
+      <section class="about" id="about">
         <div class="about-img">
-            <img src="images/about.png" alt="">
+          <img
+            src="images/infrastructure.svg"
+            width="400"
+            height="320"
+            alt="Illustration of a workstation connected to a server and database"
+          />
         </div>
-
         <div class="about-content">
-            <h2 class="heading">About <span>Me</span></h2>
-            <h3>
-                Hi there, welcome to my website! I'm Cristian,
-                a passionate web developer who enjoys learning new technologies
-                and solving problems with code!
-            </h3>
-            <p>
-                This website is my personal blog where I write about web development
-                topics that interest me and inspire me.
-            </p>
-            <p>
-                Thank you for visiting my website and getting to know me better. I hope you
-                enjoyed reading my blog posts and
-                found
-                them useful and informative. If you want to read more of my posts, subscribe
-                to my newsletter where I send
-                weekly
-                updates on web development trends and tips. If you have any feedback or
-                suggestions, please let me know. I'd love to hear from you.
-            </p>
-            <a href="#" class="btn">Read More</a>
+          <h2 class="heading">About <span>Me</span></h2>
+          <p>
+            I work where infrastructure, user support and software meet. In ITIL
+            environments I look for the real cause of an incident, document it
+            clearly and resolve it within the agreed time (SLA). My development
+            training helps me understand the applications and databases behind
+            the ticket.
+          </p>
+          <p>
+            I’m based in Londrina, Brazil. I speak Portuguese natively and work
+            professionally in English and Spanish.
+          </p>
+          <a href="#experience" class="btn">See my experience</a>
         </div>
-    </section>
-
-    <!-- services section design -->
-    <section class="services" id="services">
-        <h2 class="heading">My <span>Services</span></h2>
-
-        <div class="services-container">
-            <div class="services-box">
-                <i class='bx bx-code-alt'></i>
-                <h3>Web Development</h3>
-                <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Excepturi itaque similique, architecto
-                    eaque ut quas delectus pariatur nesciunt in eligendi mollitia dicta.</p>
-                <a href="#" class="btn">Read More</a>
-            </div>
-            <div class="services-box">
-                <i class='bx bxs-paint'></i>
-                <h3>Graphic Design</h3>
-                <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Excepturi itaque similique, architecto
-                    eaque ut quas delectus pariatur nesciunt in eligendi mollitia dicta.</p>
-                <a href="#" class="btn">Read More</a>
-            </div>
-            <div class="services-box">
-                <i class='bx bx-bar-chart-alt'></i>
-                <h3>Digital Marketing</h3>
-                <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Excepturi itaque similique, architecto
-                    eaque ut quas delectus pariatur nesciunt in eligendi mollitia dicta.</p>
-                <a href="#" class="btn">Read More</a>
-            </div>
+      </section>
+      <section class="block" id="expertise">
+        <h2 class="heading">What I <span>Do</span></h2>
+        <div class="cards">
+          <div class="card">
+            <i class="bx bx-support" aria-hidden="true"></i>
+            <h3>IT Support</h3>
+            <p>
+              Bilingual troubleshooting, incident handling and Active Directory
+              access, following ITIL.
+            </p>
+            <a href="#experience" class="btn">See my experience</a>
+          </div>
+          <div class="card">
+            <i class="bx bx-sitemap" aria-hidden="true"></i>
+            <h3>Systems Analysis</h3>
+            <p>
+              Requirements gathering, data modeling and clear technical
+              documentation.
+            </p>
+            <a href="#education" class="btn">See my education</a>
+          </div>
+          <div class="card">
+            <i class="bx bx-code-alt" aria-hidden="true"></i>
+            <h3>Web Development</h3>
+            <p>
+              Interfaces and applications with JavaScript, React, Node.js, PHP
+              and MySQL.
+            </p>
+            <a href="#skills" class="btn">See my skills</a>
+          </div>
         </div>
-    </section>
-
-    <!-- portfolio section design -->
-    <section class="portfolio" id="portfolio">
-        <h2 class="heading">Latest <span>Project</span></h2>
-
+      </section>
+      <section class="portfolio" id="highlights">
+        <h2 class="heading">Career <span>Highlights</span></h2>
         <div class="portfolio-container">
-            <div class="portfolio-box">
-                <img src="images/portfolio1.jpg" alt="">
-
-                <div class="portfolio-layer">
-                    <h4>Web Design</h4>
-                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Similique, ipsam est.</p>
-                    <a href="#"><i class='bx bx-link-external'></i></a>
-                </div>
+          <div class="portfolio-box">
+            <div class="thumb" aria-hidden="true">
+              <i class="bx bx-support" aria-hidden="true"></i
+              ><span>IT support</span>
             </div>
-            <div class="portfolio-box">
-                <img src="images/portfolio2.jpg" alt="">
-
-                <div class="portfolio-layer">
-                    <h4>Web Design</h4>
-                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Similique, ipsam est.</p>
-                    <a href="#"><i class='bx bx-link-external'></i></a>
-                </div>
+            <div class="portfolio-layer">
+              <h3>IT support</h3>
+              <p>Semantix and Atos, bilingual user support</p>
+              <a href="#experience" aria-label="IT support: see experience"
+                ><i class="bx bx-link-external" aria-hidden="true"></i
+              ></a>
             </div>
-            <div class="portfolio-box">
-                <img src="images/portfolio3.jpg" alt="">
-
-                <div class="portfolio-layer">
-                    <h4>Web Design</h4>
-                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Similique, ipsam est.</p>
-                    <a href="#"><i class='bx bx-link-external'></i></a>
-                </div>
+          </div>
+          <div class="portfolio-box">
+            <div class="thumb" aria-hidden="true">
+              <i class="bx bx-cube" aria-hidden="true"></i
+              ><span>Blockchain</span>
             </div>
-            <div class="portfolio-box">
-                <img src="images/portfolio4.jpg" alt="">
-
-                <div class="portfolio-layer">
-                    <h4>Web Design</h4>
-                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Similique, ipsam est.</p>
-                    <a href="#"><i class='bx bx-link-external'></i></a>
-                </div>
+            <div class="portfolio-layer">
+              <h3>Blockchain</h3>
+              <p>Prototypes at Compass UOL</p>
+              <a href="#experience" aria-label="Blockchain: see experience"
+                ><i class="bx bx-link-external" aria-hidden="true"></i
+              ></a>
             </div>
-            <div class="portfolio-box">
-                <img src="images/portfolio5.jpg" alt="">
-
-                <div class="portfolio-layer">
-                    <h4>Web Design</h4>
-                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Similique, ipsam est.</p>
-                    <a href="#"><i class='bx bx-link-external'></i></a>
-                </div>
+          </div>
+          <div class="portfolio-box">
+            <div class="thumb" aria-hidden="true">
+              <i class="bx bx-code-alt" aria-hidden="true"></i
+              ><span>Web development</span>
             </div>
-            <div class="portfolio-box">
-                <img src="images/portfolio6.jpg" alt="">
-
-                <div class="portfolio-layer">
-                    <h4>Web Design</h4>
-                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Similique, ipsam est.</p>
-                    <a href="#"><i class='bx bx-link-external'></i></a>
-                </div>
+            <div class="portfolio-layer">
+              <h3>Web development</h3>
+              <p>Self-employed, 2023 to 2025</p>
+              <a href="#experience" aria-label="Web development: see experience"
+                ><i class="bx bx-link-external" aria-hidden="true"></i
+              ></a>
             </div>
+          </div>
+          <div class="portfolio-box">
+            <div class="thumb" aria-hidden="true">
+              <i class="bx bx-data" aria-hidden="true"></i
+              ><span>Systems analysis</span>
+            </div>
+            <div class="portfolio-layer">
+              <h3>Systems analysis</h3>
+              <p>Requirements and data modeling at IFFar</p>
+              <a
+                href="#experience"
+                aria-label="Systems analysis: see experience"
+                ><i class="bx bx-link-external" aria-hidden="true"></i
+              ></a>
+            </div>
+          </div>
+          <div class="portfolio-box">
+            <div class="thumb" aria-hidden="true">
+              <i class="bx bx-wrench" aria-hidden="true"></i
+              ><span>Maintenance</span>
+            </div>
+            <div class="portfolio-layer">
+              <h3>Maintenance</h3>
+              <p>Computer and user support at IFFar</p>
+              <a href="#experience" aria-label="Maintenance: see experience"
+                ><i class="bx bx-link-external" aria-hidden="true"></i
+              ></a>
+            </div>
+          </div>
+          <div class="portfolio-box">
+            <div class="thumb" aria-hidden="true">
+              <i class="bx bx-chip" aria-hidden="true"></i
+              ><span>IoT education</span>
+            </div>
+            <div class="portfolio-layer">
+              <h3>IoT education</h3>
+              <p>Volunteer technology lessons</p>
+              <a href="#experience" aria-label="IoT education: see experience"
+                ><i class="bx bx-link-external" aria-hidden="true"></i
+              ></a>
+            </div>
+          </div>
         </div>
-    </section>
-
-    <!-- testimonial design -->
-    <div class="testimonial-container">
-        <h2 class="heading">Valuable <span>Testimonial</span></h2>
-
-        <div class="testimonial-wrapper">
-            <div class="testimonial-box mySwiper">
-                <div class="testimonial-content swiper-wrapper">
-                    <div class="testimonial-slide swiper-slide">
-                        <img src="images/testimonial1.jpg" alt="">
-                        <h3>Jackson Levi</h3>
-                        <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Exercitationem dignissimos aliquid
-                            iure delectus corrupti impedit, beatae aperiam ad iusto nostrum possimus cum pariatur harum
-                            assumenda suscipit a, qui, tempora maxime nulla facere quo ipsum tempore. Atque libero
-                            provident ad aut officia pariatur voluptate quaerat delectus nesciunt, sequi eligendi
-                            aperiam fugit unde nihil, iste similique illum. Dignissimos enim officia consequuntur
-                            dolores.</p>
-                    </div>
-                    <div class="testimonial-slide swiper-slide">
-                        <img src="images/testimonial2.jpg" alt="">
-                        <h3>Flora Ocean</h3>
-                        <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Exercitationem dignissimos aliquid
-                            iure delectus corrupti impedit, beatae aperiam ad iusto nostrum possimus cum pariatur harum
-                            assumenda suscipit a, qui, tempora maxime nulla facere quo ipsum tempore. Atque libero
-                            provident ad aut officia pariatur voluptate quaerat delectus nesciunt, sequi eligendi
-                            aperiam fugit unde nihil, iste similique illum. Dignissimos enim officia consequuntur
-                            dolores.</p>
-                    </div>
-                    <div class="testimonial-slide swiper-slide">
-                        <img src="images/testimonial3.jpg" alt="">
-                        <h3>Julian Grayson</h3>
-                        <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Exercitationem dignissimos aliquid
-                            iure delectus corrupti impedit, beatae aperiam ad iusto nostrum possimus cum pariatur harum
-                            assumenda suscipit a, qui, tempora maxime nulla facere quo ipsum tempore. Atque libero
-                            provident ad aut officia pariatur voluptate quaerat delectus nesciunt, sequi eligendi
-                            aperiam fugit unde nihil, iste similique illum. Dignissimos enim officia consequuntur
-                            dolores.</p>
-                    </div>
-                </div>
-
-                <div class="swiper-button-next"></div>
-                <div class="swiper-button-prev"></div>
-                <div class="swiper-pagination"></div>
+      </section>
+      <section class="block" id="experience">
+        <h2 class="heading">Work <span>Experience</span></h2>
+        <div class="timeline">
+          <article class="card">
+            <p class="when">May 2026 to present</p>
+            <div>
+              <h3>Bilingual IT Support Analyst, Semantix</h3>
+              <ul>
+                <li>
+                  Troubleshoot Windows, Linux, connectivity, hardware and
+                  corporate tools.
+                </li>
+                <li>Manage Active Directory access and permissions.</li>
+                <li>
+                  Log, prioritize and analyze service requests following ITIL.
+                </li>
+              </ul>
             </div>
+          </article>
+          <article class="card">
+            <p class="when">June 2025 to May 2026</p>
+            <div>
+              <h3>Bilingual IT Service Desk Analyst, Atos</h3>
+              <ul>
+                <li>Gave remote support to multinational users.</li>
+                <li>
+                  Tracked and routed incidents against international SLA
+                  targets.
+                </li>
+              </ul>
+            </div>
+          </article>
+          <article class="card">
+            <p class="when">August 2023 to June 2025</p>
+            <div>
+              <h3>Entry-Level Software Engineer, self-employed</h3>
+              <ul>
+                <li>
+                  Built web interfaces and applications with JavaScript, React,
+                  Node.js, PHP and MySQL.
+                </li>
+              </ul>
+            </div>
+          </article>
+          <article class="card">
+            <p class="when">January to August 2023</p>
+            <div>
+              <h3>Blockchain Project Developer Intern, Compass UOL</h3>
+              <ul>
+                <li>
+                  Prototyped decentralized applications with Hyperledger Fabric
+                  and Hathor Network in Scrum and Kanban teams.
+                </li>
+              </ul>
+            </div>
+          </article>
+          <article class="card">
+            <p class="when">October 2020 to August 2023</p>
+            <div>
+              <h3>Scholarship roles, Instituto Federal Farroupilha</h3>
+              <ul>
+                <li>
+                  Maintenance and support: maintained computers and helped
+                  users.
+                </li>
+                <li>
+                  Systems analysis: gathered requirements, modeled data and
+                  wrote documentation.
+                </li>
+              </ul>
+            </div>
+          </article>
+          <article class="card">
+            <p class="when">April to June 2022</p>
+            <div>
+              <h3>Volunteer, IoT education project</h3>
+              <ul>
+                <li>Designed technology lessons for young people.</li>
+              </ul>
+            </div>
+          </article>
         </div>
-    </div>
-
-    <!-- contact section design -->
-    <section class="contact" id="contact">
-        <h2 class="heading">Contact <span>Me!</span></h2>
-
-        <form action="#">
-            <div class="input-box">
-                <input type="text" placeholder="Full Name">
-                <input type="email" placeholder="Email Address">
+      </section>
+      <section class="block" id="skills">
+        <h2 class="heading">Technical <span>Skills</span></h2>
+        <div class="cards">
+          <div class="card">
+            <h3>Support and operations</h3>
+            <p>
+              ITIL, SLA management, incident resolution, Active Directory,
+              Citrix, Office 365
+            </p>
+          </div>
+          <div class="card">
+            <h3>Systems</h3>
+            <p>
+              Windows, Linux (Ubuntu, Rocky Linux), networking, hardware
+              maintenance
+            </p>
+          </div>
+          <div class="card">
+            <h3>Development</h3>
+            <p>
+              JavaScript, TypeScript, React, Node.js, PHP (CakePHP), Java,
+              Python, HTML, CSS, Git
+            </p>
+          </div>
+          <div class="card">
+            <h3>Analysis and data</h3>
+            <p>
+              Requirements gathering, UML, technical documentation, MySQL, SQL
+              Server
+            </p>
+          </div>
+          <div class="card">
+            <h3>IoT</h3>
+            <p>C/C++, Arduino, ESP32</p>
+          </div>
+        </div>
+      </section>
+      <section class="slider-container" id="education">
+        <h2 class="heading">Education and <span>Training</span></h2>
+        <div class="slider-wrapper">
+          <div class="slider-box mySwiper">
+            <div class="slider-content swiper-wrapper">
+              <div class="slider-slide swiper-slide">
+                <i class="bx bxs-graduation badge" aria-hidden="true"></i>
+                <h3>Systems Analysis and Development</h3>
+                <p>
+                  Technologist degree, Instituto Federal Farroupilha. Completed
+                  2024.
+                </p>
+              </div>
+              <div class="slider-slide swiper-slide">
+                <i class="bx bx-wrench badge" aria-hidden="true"></i>
+                <h3>Computer Maintenance and Support</h3>
+                <p>
+                  Technical diploma, Instituto Federal Farroupilha. 2017 to
+                  2019.
+                </p>
+              </div>
+              <div class="slider-slide swiper-slide">
+                <i class="bx bx-award badge" aria-hidden="true"></i>
+                <h3>Courses and training</h3>
+                <ul class="chips">
+                  <li>AWS Cloud Practitioner training</li>
+                  <li>Scrum and Kanban</li>
+                  <li>Git, from basic to advanced</li>
+                  <li>MySQL and database structures</li>
+                  <li>UML systems analysis</li>
+                  <li>Cybersecurity best practices</li>
+                  <li>Java and JavaScript</li>
+                  <li>Bitcoin and blockchain concepts</li>
+                </ul>
+              </div>
             </div>
-            <div class="input-box">
-                <input type="number" placeholder="Mobile Number">
-                <input type="text" placeholder="Email Subject">
-            </div>
-            <textarea name="" id="" cols="30" rows="10" placeholder="Your Message"></textarea>
-            <input type="submit" value="Send Message" class="btn">
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-pagination"></div>
+          </div>
+        </div>
+      </section>
+      <section class="contact" id="contact">
+        <h2 class="heading">Contact <span>Me</span></h2>
+        <form id="form">
+          <div class="input-box">
+            <input
+              name="name"
+              placeholder="Full name"
+              aria-label="Full name"
+              required
+            /><input
+              name="subject"
+              placeholder="Subject"
+              aria-label="Subject"
+              required
+            />
+          </div>
+          <textarea
+            name="message"
+            rows="8"
+            placeholder="Your message"
+            aria-label="Your message"
+            required
+          ></textarea>
+          <button class="btn">Send email</button>
         </form>
-    </section>
-
-    <!-- footer design -->
+      </section>
+    </main>
     <footer class="footer">
-        <div class="footer-text">
-            <p>Copyright &copy; 2023 | All Rights Reserved.</p>
-        </div>
-
-        <div class="footer-iconTop">
-            <a href="#home"><i class='bx bx-up-arrow-alt'></i></a>
-        </div>
+      <div class="footer-text"><p>© 2026 Érik de Moraes Costa</p></div>
+      <div class="footer-iconTop">
+        <a href="#home" aria-label="Back to top" title="Back to top"
+          ><svg
+            viewBox="0 0 24 24"
+            width="24"
+            height="24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 19V5M6 11l6-6 6 6" /></svg
+        ></a>
+      </div>
     </footer>
-
-
-    <!-- scroll reveal -->
-    <script src="https://unpkg.com/scrollreveal"></script>
-
-    <!-- swiper js -->
-    <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
-
-    <!-- custom js -->
-    <script src="js/script.js"></script>
-</body>
-
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/scrollreveal@4.0.9/dist/scrollreveal.min.js"
+    ></script>
+    <script defer src="vendor/swiper-bundle.min.js"></script>
+    <script defer src="js/script.js"></script>
+    <script defer src="js/i18n.js"></script>
+  </body>
 </html>
