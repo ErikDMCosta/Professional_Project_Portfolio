@@ -322,10 +322,12 @@ const required = {
 const terminal = document.querySelector(".home-img img");
 const fields = document.querySelectorAll("#form input, #form textarea");
 const targets = [];
+/* match on words only, so reformatting index.html can't break a translation */
+const clean = (s) => s.replace(/\s+/g, " ").trim();
 const add = (en, set) => Object.hasOwn(D, en) && targets.push([en, set]);
 
 document.querySelectorAll("h2.heading").forEach((el) =>
-  add(el.innerHTML, (v) => {
+  add(clean(el.innerHTML), (v) => {
     el.innerHTML = v;
   }),
 );
@@ -336,16 +338,15 @@ const walker = document.createTreeWalker(
 let node;
 while ((node = walker.nextNode())) {
   const text = node,
-    raw = text.nodeValue,
-    en = raw.trim();
-  add(en, (v) => {
-    text.nodeValue = raw.replace(en, v);
+    raw = text.nodeValue;
+  add(clean(raw), (v) => {
+    text.nodeValue = raw.match(/^\s*/)[0] + v + raw.match(/\s*$/)[0];
   });
 }
 document.querySelectorAll("*").forEach((el) =>
   ["aria-label", "placeholder", "alt", "content", "title"].forEach((name) => {
     const en = el.getAttribute(name);
-    if (en) add(en, (v) => el.setAttribute(name, v));
+    if (en) add(clean(en), (v) => el.setAttribute(name, v));
   }),
 );
 

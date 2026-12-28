@@ -689,12 +689,6 @@ img {
     }
 }
 
-@media(prefers-reduced-motion:reduce) {
-    * {
-        scroll-behavior: auto
-    }
-}
-
 @media(min-width:769px) and (max-width:991px) {
     .header {
         background: var(--bg-color)
@@ -1195,4 +1189,32 @@ body {
     .footer p {
         margin-top: 1rem
     }
+}
+
+/* section transitions (classes are added by script.js, so content stays visible without it) */
+.reveal {
+    opacity: 0;
+    transform: translate(var(--x, 0), var(--y, 0))
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: none;
+    transition: opacity 2s cubic-bezier(.5, 0, 0, 1) .2s, transform 2s cubic-bezier(.5, 0, 0, 1) .2s
+}
+
+.from-top {
+    --y: -80px
+}
+
+.from-bottom {
+    --y: 80px
+}
+
+.from-left {
+    --x: -80px
+}
+
+.from-right {
+    --x: 80px
 }

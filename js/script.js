@@ -74,16 +74,27 @@ if (window.Swiper)
     },
   });
 
-/* scroll reveal: original timing and directions */
-if (window.ScrollReveal) {
-  const sr = ScrollReveal({ distance: "80px", duration: 2000, delay: 200 });
-  sr.reveal(".home-content, .heading", { origin: "top" });
-  sr.reveal(
+/* section transitions: replay the page-load animation each time a block comes back into view */
+const reveals = {
+  top: ".home-content, .heading",
+  bottom:
     ".home-img img, .cards, .timeline, .portfolio-box, .slider-wrapper, .contact form",
-    { origin: "bottom" },
+  left: ".home-content h1, .about-img img",
+  right: ".home-content p, .about-content",
+};
+if ("IntersectionObserver" in window) {
+  const watcher = new IntersectionObserver(
+    (entries) =>
+      entries.forEach(({ target, isIntersecting, intersectionRatio }) => {
+        if (intersectionRatio >= 0.1) target.classList.add("show");
+        else if (!isIntersecting) target.classList.remove("show");
+      }),
+    { threshold: [0, 0.1] },
   );
-  sr.reveal(".home-content h1, .about-img img", { origin: "left" });
-  sr.reveal(".home-content h3, .home-content p, .about-content", {
-    origin: "right",
-  });
+  Object.entries(reveals).forEach(([side, selector]) =>
+    document.querySelectorAll(selector).forEach((el) => {
+      el.classList.add("reveal", `from-${side}`);
+      watcher.observe(el);
+    }),
+  );
 }
