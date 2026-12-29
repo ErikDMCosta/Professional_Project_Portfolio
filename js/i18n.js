@@ -1,5 +1,6 @@
 /* Translations. English is the source text in index.html; values are [es-AR, pt-BR]. */
 const D = {
+  "Pause animations": ["Pausar animaciones", "Pausar animações"],
   "Skip to content": ["Ir al contenido", "Ir para o conteúdo"],
   "About <span>Me</span>": ["Sobre <span>mí</span>", "Sobre <span>mim</span>"],
   "Career <span>Highlights</span>": [
@@ -371,7 +372,9 @@ function setLang(lang) {
     }[lang];
 }
 buttons.forEach((b) => {
-  b.onclick = () => setLang(b.dataset.lang);
+  b.onclick = () => {
+    if (b.dataset.lang !== current) smooth(() => setLang(b.dataset.lang));
+  };
 });
 fields.forEach((f) => {
   f.oninvalid = () => f.setCustomValidity(required[current]);
