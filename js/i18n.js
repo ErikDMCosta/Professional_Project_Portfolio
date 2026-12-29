@@ -315,11 +315,6 @@ const D = {
 const buttons = document.querySelectorAll(".lang button");
 let current = "en";
 const codes = { en: "en-US", es: "es-AR", pt: "pt-BR" };
-const required = {
-  en: "Please fill out this field.",
-  es: "Completá este campo.",
-  pt: "Preencha este campo.",
-};
 const terminal = document.querySelector(".home-img img");
 const fields = document.querySelectorAll("#form input, #form textarea");
 const targets = [];
@@ -344,12 +339,18 @@ while ((node = walker.nextNode())) {
     text.nodeValue = raw.match(/^\s*/)[0] + v + raw.match(/\s*$/)[0];
   });
 }
-document.querySelectorAll("*").forEach((el) =>
-  ["aria-label", "placeholder", "alt", "content", "title"].forEach((name) => {
-    const en = el.getAttribute(name);
-    if (en) add(clean(en), (v) => el.setAttribute(name, v));
-  }),
-);
+const attributes = (list) =>
+  list.forEach((el) =>
+    ["aria-label", "placeholder", "alt", "content", "title"].forEach((name) => {
+      const en = el.getAttribute(name);
+      if (en) add(clean(en), (v) => el.setAttribute(name, v));
+    }),
+  );
+attributes(document.querySelectorAll("*"));
+document.addEventListener("slider:ready", () => {
+  attributes(document.querySelectorAll(".mySwiper [aria-label]"));
+  setLang(current);
+});
 
 function setLang(lang) {
   targets.forEach(([en, set]) =>
@@ -371,14 +372,6 @@ function setLang(lang) {
       pt: "Ir para o slide {{index}}",
     }[lang];
 }
-buttons.forEach((b) => {
-  b.onclick = () => {
-    if (b.dataset.lang !== current) smooth(() => setLang(b.dataset.lang));
-  };
-});
-fields.forEach((f) => {
-  f.oninvalid = () => f.setCustomValidity(required[current]);
-  f.oninput = () => f.setCustomValidity("");
-});
+window.setLang = setLang;
 /* always start in US English: nothing is saved, and browser-restored state is reset */
 addEventListener("pageshow", () => setLang("en"));

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-US">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -18,11 +18,19 @@
     />
     <meta name="theme-color" content="#282a36" />
     <meta property="og:type" content="website" />
-    <link rel="stylesheet" href="vendor/swiper-bundle.min.css" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="preload"
+      href="fonts/poppins-400.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="fonts/poppins-700.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
     <link rel="stylesheet" href="css/style.css" />
     <meta name="twitter:card" content="summary" />
@@ -116,7 +124,7 @@
               rel="noopener"
               aria-label="LinkedIn"
               ><i class="bx bxl-linkedin" aria-hidden="true"></i></a
-            ><a href="mailto:send@erikdmcosta.com" aria-label="Email"
+            ><a href="mailto:erikdmcosta@gmail.com" aria-label="Email"
               ><i class="bx bx-envelope" aria-hidden="true"></i
             ></a>
           </div>
@@ -157,6 +165,8 @@
         <div class="about-img">
           <img
             src="images/infrastructure.svg"
+            loading="lazy"
+            decoding="async"
             width="400"
             height="320"
             alt="Illustration of a workstation connected to a server and database"
@@ -506,8 +516,6 @@
         ></a>
       </div>
     </footer>
-    <script defer src="vendor/swiper-bundle.min.js"></script>
     <script defer src="js/script.js"></script>
-    <script defer src="js/i18n.js"></script>
   </body>
 </html>

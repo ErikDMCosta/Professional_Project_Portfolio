@@ -72,25 +72,81 @@ document.querySelector("#form").onsubmit = (e) => {
   e.preventDefault();
   const d = new FormData(e.target);
   const body = `${d.get("message")}\n\n${d.get("name")}`;
-  location.href = `mailto:send@erikdmcosta.com?subject=${encodeURIComponent(d.get("subject"))}&body=${encodeURIComponent(body)}`;
+  location.href = `mailto:erikdmcosta@gmail.com?subject=${encodeURIComponent(d.get("subject"))}&body=${encodeURIComponent(body)}`;
 };
 
 const root = document.documentElement;
 const still = () => root.classList.contains("no-motion");
 
-/* carousel: same settings as the original */
-if (window.Swiper)
-  new Swiper(".mySwiper", {
-    slidesPerView: 1,
-    spaceBetween: 50,
-    loop: true,
-    grabCursor: true,
-    pagination: { el: ".swiper-pagination", clickable: true },
-    navigation: {
-      nextEl: ".swiper-button-next",
-      prevEl: ".swiper-button-prev",
-    },
-  });
+/* load a file once, only when it's needed (same ?v= as this script, for long caching) */
+const version = document.currentScript.src.split("?")[1] || "";
+const loaded = {};
+const load = (file) =>
+  (loaded[file] ??= new Promise((done, fail) => {
+    const css = file.endsWith(".css");
+    const el = document.createElement(css ? "link" : "script");
+    if (css) el.rel = "stylesheet";
+    el[css ? "href" : "src"] = `${file}?${version}`;
+    el.onload = done;
+    el.onerror = () => {
+      delete loaded[file];
+      el.remove();
+      fail(new Error(file));
+    };
+    document.head[css ? "prepend" : "append"](el); // library CSS first, so ours still wins
+  }));
+
+/* slider library: fetched only as the section approaches */
+new IntersectionObserver(
+  (entries, watcher) => {
+    if (!entries.some((e) => e.isIntersecting)) return;
+    watcher.disconnect();
+    Promise.all([
+      load("vendor/swiper-bundle.min.css"),
+      load("vendor/swiper-bundle.min.js"),
+    ]).then(() => {
+      new Swiper(".mySwiper", {
+        slidesPerView: 1,
+        spaceBetween: 50,
+        loop: true,
+        grabCursor: true,
+        speed: still() ? 0 : 300,
+        pagination: { el: ".swiper-pagination", clickable: true },
+        navigation: {
+          nextEl: ".swiper-button-next",
+          prevEl: ".swiper-button-prev",
+        },
+      });
+      document.dispatchEvent(new Event("slider:ready"));
+    });
+  },
+  { rootMargin: "800px" },
+).observe($(".mySwiper"));
+
+/* translations: the page is English, so they load only when someone reaches for the switch */
+const langBar = $(".lang");
+const translations = () => load("js/i18n.js");
+["pointerenter", "focusin", "touchstart"].forEach((type) =>
+  langBar.addEventListener(type, translations, { once: true, passive: true }),
+);
+langBar.addEventListener("click", async (e) => {
+  const lang = e.target.closest("button")?.dataset.lang;
+  if (!lang) return;
+  await translations();
+  if (!document.documentElement.lang.startsWith(lang))
+    smooth(() => setLang(lang));
+});
+
+const required = {
+  "en-US": "Please fill out this field.",
+  "es-AR": "Completá este campo.",
+  "pt-BR": "Preencha este campo.",
+};
+document.querySelectorAll("#form input, #form textarea").forEach((f) => {
+  f.oninvalid = () =>
+    f.setCustomValidity(required[document.documentElement.lang]);
+  f.oninput = () => f.setCustomValidity("");
+});
 
 $("#motion").onclick = (e) => {
   const off = root.classList.toggle("no-motion");

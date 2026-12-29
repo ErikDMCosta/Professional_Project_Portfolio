@@ -1,3 +1,31 @@
+@font-face {
+    font-family: 'Poppins';
+    font-weight: 400;
+    font-display: swap;
+    src: url(../fonts/poppins-400.woff2) format('woff2')
+}
+
+@font-face {
+    font-family: 'Poppins';
+    font-weight: 500;
+    font-display: swap;
+    src: url(../fonts/poppins-500.woff2) format('woff2')
+}
+
+@font-face {
+    font-family: 'Poppins';
+    font-weight: 600;
+    font-display: swap;
+    src: url(../fonts/poppins-600.woff2) format('woff2')
+}
+
+@font-face {
+    font-family: 'Poppins';
+    font-weight: 700;
+    font-display: swap;
+    src: url(../fonts/poppins-700.woff2) format('woff2')
+}
+
 /* Dracula portfolio styles */
 * {
     margin: 0;
@@ -1283,4 +1311,30 @@ html {
 
 .swapping * {
     transition: none !important
+}
+
+/* slider layout before its library arrives, so nothing jumps */
+.slider-content {
+    display: flex;
+    overflow-x: auto
+}
+
+.mySwiper:not(.swiper-initialized) .slider-slide {
+    flex: 0 0 100%
+}
+
+.swiper-initialized .slider-content {
+    overflow: visible
+}
+
+/* phones: a quicker first entrance and a later first wheel turn, for Speed Index */
+@media (max-width:768px) {
+    .home .reveal.show {
+        transition-duration: .6s;
+        transition-delay: 0s
+    }
+
+    .home .profession-box {
+        animation-delay: 3s
+    }
 }
