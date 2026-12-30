@@ -305,10 +305,15 @@ const D = {
     "Habilidades <span>técnicas</span>",
     "Habilidades <span>técnicas</span>",
   ],
-  "I work where infrastructure, user support and software meet. In ITIL environments I look for the real cause of an incident, document it clearly and resolve it within the agreed time (SLA). My development training helps me understand the applications and databases behind the ticket.":
+  "I work where infrastructure, user support and software meet. In ITIL environments I look for the real cause of an incident, document it clearly and resolve it within the agreed time (SLA).":
     [
-      "Trabajo donde se cruzan la infraestructura, el soporte a usuarios y el software. En entornos ITIL busco la causa real de cada incidente, la documento con claridad y le doy seguimiento dentro del SLA. Mi formación en desarrollo me ayuda a entender las aplicaciones y bases de datos detrás del ticket.",
-      "Atuo onde infraestrutura, suporte ao usuário e software se encontram. Em ambientes ITIL, investigo a causa real de cada incidente, documento com clareza e acompanho até a solução dentro do SLA. Minha formação em desenvolvimento me ajuda a entender as aplicações e os bancos de dados por trás do chamado.",
+      "Trabajo donde se cruzan la infraestructura, el soporte a usuarios y el software. En entornos ITIL busco la causa real de cada incidente, la documento con claridad y le doy seguimiento dentro del SLA.",
+      "Atuo onde infraestrutura, suporte ao usuário e software se encontram. Em ambientes ITIL, investigo a causa real de cada incidente, documento com clareza e acompanho até a solução dentro do SLA.",
+    ],
+  "My development training helps me understand the applications and databases behind the ticket.":
+    [
+      "Mi formación en desarrollo me ayuda a entender las aplicaciones y bases de datos detrás del ticket.",
+      "Minha formação em desenvolvimento me ajuda a entender as aplicações e os bancos de dados por trás do chamado.",
     ],
 };
 
