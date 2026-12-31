@@ -290,6 +290,13 @@ const D = {
   "Go to slide 2": ["Ir a la diapositiva 2", "Ir para o slide 2"],
   "Go to slide 3": ["Ir a la diapositiva 3", "Ir para o slide 3"],
   "Send email": ["Enviar correo", "Enviar e-mail"],
+  "Email app didn’t open?": [
+    "¿No se abrió tu app de correo?",
+    "O app de e-mail não abriu?",
+  ],
+  "Open in Gmail": ["Abrir en Gmail", "Abrir no Gmail"],
+  "Copy message": ["Copiar mensaje", "Copiar mensagem"],
+  "Copy email": ["Copiar correo", "Copiar e-mail"],
   "See my experience": ["Ver mi experiencia", "Ver minha experiência"],
   "See my education": ["Ver mi formación", "Ver minha formação"],
   "See my skills": ["Ver mis habilidades", "Ver minhas habilidades"],

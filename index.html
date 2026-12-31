@@ -124,9 +124,24 @@
               rel="noopener noreferrer"
               aria-label="LinkedIn"
               ><i class="bx bxl-linkedin" aria-hidden="true"></i></a
-            ><a href="mailto:send@erikdmcosta.com" aria-label="Email"
-              ><i class="bx bx-envelope" aria-hidden="true"></i
-            ></a>
+            ><span class="email-action">
+              <a
+                href="mailto:send@erikdmcosta.com"
+                id="email-icon"
+                aria-label="Email"
+                aria-describedby="email-hint"
+              >
+                <i class="bx bx-envelope" aria-hidden="true"></i>
+                <svg class="tick" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12.5 10 17.5 19 7.5" pathLength="1" />
+                </svg>
+              </a>
+              <span class="email-bubble" aria-hidden="true" data-nosnippet>
+                <span id="email-hint">Copy email</span>
+                <span id="email-result"><strong></strong><span></span></span>
+              </span>
+              <span id="email-live" role="status"></span>
+            </span>
           </div>
           <a href="#contact" class="btn">Contact me</a>
         </div>
@@ -494,6 +509,17 @@
             required
           ></textarea>
           <button type="submit" class="btn">Send email</button>
+          <div class="send-fallback" id="send-fallback" hidden>
+            <p>Email app didn’t open?</p>
+            <div class="send-options">
+              <a id="gmail-link" target="_blank" rel="noopener noreferrer"
+                >Open in Gmail</a
+              >
+              <button type="button" id="copy-message">Copy message</button>
+            </div>
+            <p>send@erikdmcosta.com</p>
+            <p id="copy-status" role="status"></p>
+          </div>
         </form>
       </section>
     </main>
