@@ -647,39 +647,174 @@ span {
     resize: none;
 }
 
+/* autofill forces a pale background with !important, so paint over it */
+.contact form .input-box input:-webkit-autofill,
+.contact form textarea:-webkit-autofill {
+    -webkit-text-fill-color: var(--text-color);
+    caret-color: var(--text-color);
+    background-clip: content-box;
+    /* no pale rim at the rounded corners */
+    box-shadow: 0 0 0 100rem var(--card-color) inset, 0 .1rem .5rem var(--shadow-color);
+}
+
 .contact form .btn {
     margin-top: 2rem;
     cursor: pointer;
 }
 
+.contact form .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .8rem;
+}
+
 /* no display value here, so the hidden attribute keeps working */
 .send-fallback {
-    margin-top: 2rem;
-    font-size: max(16px, 1.6rem);
+    max-width: 48rem;
+    margin: 2.4rem auto 0;
+    padding: 2rem;
+    background: var(--card-color);
+    border-radius: 1.2rem;
+    box-shadow: 0 .4rem 1.6rem var(--shadow-color);
+    font-size: max(14px, 1.5rem);
     scroll-margin-block: 2rem;
+    animation: send-in .3s ease-out;
+}
+
+@keyframes send-in {
+    from {
+        opacity: 0;
+        transform: translateY(-.8rem);
+    }
+}
+
+.send-fallback h3 {
+    font-size: max(17px, 1.8rem);
+    font-weight: 600;
+}
+
+.send-help {
+    opacity: .8;
 }
 
 .send-options {
     display: flex;
-    justify-content: center;
     flex-wrap: wrap;
-    gap: 1rem 2.4rem;
-    margin: .8rem 0;
+    gap: 1.2rem;
+    margin-top: 1.6rem;
 }
 
-/* reserve the status line, so scrolling to the panel includes it */
-#copy-status {
-    min-height: 1.6em;
-}
-
-.send-options a,
-.send-options button {
+.send-action {
+    flex: 1 1 18rem;
+    display: inline-grid;
+    grid-auto-flow: column;
+    place-content: center;
+    align-items: center;
+    gap: .8rem;
+    min-height: max(44px, 4.4rem);
+    padding: .8rem 1.6rem;
+    border: .2rem solid var(--main-color);
+    border-radius: .6rem;
+    background: transparent;
+    color: var(--main-color);
     font: inherit;
     font-weight: 600;
-    color: var(--main-color);
-    background: none;
-    text-decoration: underline;
     cursor: pointer;
+    transition: background-color .2s, color .2s, border-color .2s, transform .1s;
+}
+
+.send-action.primary {
+    background: var(--main-color);
+    color: var(--white-color);
+}
+
+.send-action:hover {
+    background: var(--main-color);
+    color: var(--white-color);
+}
+
+.send-action.primary:hover {
+    background: transparent;
+    color: var(--main-color);
+}
+
+.send-action:active {
+    transform: scale(.97);
+}
+
+/* both copy labels share one cell, so the button never changes width */
+#copy-message span {
+    grid-area: 1 / 1;
+    color: inherit;
+    transition: opacity .2s, transform .2s;
+}
+
+#copy-message .label-done,
+#copy-message.is-done .label-idle {
+    opacity: 0;
+    transform: translateY(.6rem);
+}
+
+#copy-message.is-done .label-done {
+    opacity: 1;
+    transform: none;
+}
+
+.label-done::before {
+    content: "✓ " / "";
+}
+
+#copy-message.is-done {
+    background: transparent;
+    border-color: var(--green);
+    color: var(--green);
+}
+
+/* success shows on the button; the status line is only visible for errors */
+#copy-status:not(.is-error) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+#copy-status.is-error {
+    margin-top: 1rem;
+    color: var(--pink);
+}
+
+.send-address {
+    margin-top: 1.6rem;
+    padding-top: 1.2rem;
+    border-top: .1rem solid var(--bg-color);
+}
+
+.send-address span {
+    color: inherit;
+}
+
+.send-address a {
+    display: inline-block;
+    color: var(--main-color);
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.no-motion .send-fallback {
+    animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .send-fallback {
+        animation: none;
+    }
+
+    .send-action,
+    #copy-message span {
+        transition: none;
+    }
 }
 
 .footer {

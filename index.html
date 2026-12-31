@@ -508,17 +508,39 @@
             aria-label="Your message"
             required
           ></textarea>
-          <button type="submit" class="btn">Send email</button>
-          <div class="send-fallback" id="send-fallback" hidden>
-            <p>Email app didn’t open?</p>
+          <button type="submit" class="btn">
+            <i class="bx bx-envelope" aria-hidden="true"></i> Send email
+          </button>
+          <div
+            class="send-fallback"
+            id="send-fallback"
+            role="region"
+            aria-labelledby="fallback-title"
+            data-nosnippet
+            hidden
+          >
+            <h3 id="fallback-title">Email app didn’t open?</h3>
+            <p class="send-help">Choose another way to send it.</p>
             <div class="send-options">
-              <a id="gmail-link" target="_blank" rel="noopener noreferrer"
-                >Open in Gmail</a
+              <a
+                id="gmail-link"
+                class="send-action primary"
+                target="_blank"
+                rel="noopener noreferrer"
               >
-              <button type="button" id="copy-message">Copy message</button>
+                Open in Gmail
+                <i class="bx bx-link-external" aria-hidden="true"></i>
+              </a>
+              <button type="button" class="send-action" id="copy-message">
+                <span class="label-idle">Copy message</span>
+                <span class="label-done" aria-hidden="true">Copied</span>
+              </button>
             </div>
-            <p>send@erikdmcosta.com</p>
             <p id="copy-status" role="status"></p>
+            <p class="send-address">
+              <span>Or write to</span>
+              <a href="mailto:send@erikdmcosta.com">send@erikdmcosta.com</a>
+            </p>
           </div>
         </form>
       </section>

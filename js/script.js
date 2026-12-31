@@ -94,21 +94,33 @@ $("#form").onsubmit = (e) => {
   );
   $("#gmail-link").href =
     `https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${subject}&body=${text}`;
-  copyStatus.textContent = "";
+  resetCopy();
   fallback.hidden = false;
   fallback.scrollIntoView({ block: "nearest" });
   location.href = `mailto:${to}?subject=${subject}&body=${text}`;
 };
 /* an edited form makes the prepared draft stale */
 $("#form").addEventListener("input", () => (fallback.hidden = true));
-$("#copy-message").onclick = async () => {
+const copyButton = $("#copy-message");
+let copyTimer;
+const resetCopy = () => {
+  clearTimeout(copyTimer);
+  copyButton.classList.remove("is-done");
+  copyStatus.classList.remove("is-error");
+  copyStatus.textContent = "";
+};
+copyButton.onclick = async () => {
+  resetCopy();
   let failed = 0;
   try {
     await navigator.clipboard.writeText(draft);
   } catch {
     failed = 1;
   }
+  copyButton.classList.toggle("is-done", !failed);
+  copyStatus.classList.toggle("is-error", !!failed);
   copyStatus.textContent = copyMessages[document.documentElement.lang][failed];
+  if (!failed) copyTimer = setTimeout(resetCopy, 2500);
 };
 
 /* the envelope still opens mailto:, and also copies the address */

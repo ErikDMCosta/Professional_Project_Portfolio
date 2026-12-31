@@ -296,6 +296,12 @@ const D = {
   ],
   "Open in Gmail": ["Abrir en Gmail", "Abrir no Gmail"],
   "Copy message": ["Copiar mensaje", "Copiar mensagem"],
+  Copied: ["Copiado", "Copiado"],
+  "Or write to": ["O escribí a", "Ou escreva para"],
+  "Choose another way to send it.": [
+    "Elegí otra forma de enviarlo.",
+    "Escolha outra forma de enviar.",
+  ],
   "Copy email": ["Copiar correo", "Copiar e-mail"],
   "See my experience": ["Ver mi experiencia", "Ver minha experiência"],
   "See my education": ["Ver mi formación", "Ver minha formação"],
