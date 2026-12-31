@@ -71,8 +71,11 @@ theme.onclick = () =>
 document.querySelector("#form").onsubmit = (e) => {
   e.preventDefault();
   const d = new FormData(e.target);
-  const body = `${d.get("message")}\n\n${d.get("name")}`;
-  location.href = `mailto:erikdmcosta@gmail.com?subject=${encodeURIComponent(d.get("subject"))}&body=${encodeURIComponent(body)}`;
+  const body = `${d.get("message")}\n\n${d.get("name")}`.replace(
+    /\r?\n/g,
+    "\r\n",
+  );
+  location.href = `mailto:send@erikdmcosta.com?subject=${encodeURIComponent(d.get("subject"))}&body=${encodeURIComponent(body)}`;
 };
 
 const root = document.documentElement;
