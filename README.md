@@ -110,7 +110,7 @@ Only the `dist/` build versions script URLs and inlines the stylesheet. If sourc
 
 ## Licensing
 
-- **Portfolio code:** [The Unlicense](./LICENSE).
+- **Portfolio code:** [MIT License](./LICENSE).
 - **Poppins:** [SIL Open Font License 1.1](./fonts/LICENSE), Copyright 2020 The Poppins Project Authors.
 - **Swiper `9.4.1`:** [MIT License](./vendor/swiper-LICENSE), Copyright (c) 2019 Vladimir Kharlampidi.
 - **Boxicons `2.1.4`:** Icons from [boxicons.com](https://boxicons.com), embedded in `css/style.css`. See the upstream project for license terms.
